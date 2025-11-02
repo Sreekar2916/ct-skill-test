@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HealthCare Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+  <!-- left sidebar (patients list in XD; we will keep it static) -->
+  <aside class="sidebar">
+    <div class="brand">Tech.Care</div>
+    <h2 class="side-title">Patients</h2>
+    <ul class="patient-list">
+      <li class="active">Jessica Taylor</li>
+      <li>Emily Williams</li>
+      <li>Ryan Johnson</li>
+      <li>Brandon Mitchell</li>
+      <li>Samantha Johnson</li>
+    </ul>
+  </aside>
+
+  <!-- main content -->
+  <main class="content">
+    <header class="toolbar">
+      <nav>
+        <button class="tab active">Overview</button>
+        <button class="tab">Patients</button>
+        <button class="tab">Schedule</button>
+        <button class="tab">Message</button>
+        <button class="tab">Transactions</button>
+      </nav>
+    </header>
+
+    <section class="layout">
+      <!-- left column: diagnosis history -->
+      <div class="col">
+        <div class="card">
+          <div class="card-head">
+            <h3>Blood Pressure</h3>
+            <span id="bpPeriod" class="muted">Last 6 months</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="bpChart"></canvas>
+          </div>
+          <div class="bp-legend">
+            <div>Systolic: <strong id="sysNow">–</strong></div>
+            <div>Diastolic: <strong id="diaNow">–</strong></div>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi card">
+            <p class="muted">Respiratory Rate</p>
+            <h2 id="respRate">–</h2><span class="muted small">Normal</span>
+          </div>
+          <div class="kpi card">
+            <p class="muted">Temperature</p>
+            <h2 id="temperature">–</h2><span class="muted small">Normal</span>
+          </div>
+          <div class="kpi card">
+            <p class="muted">Heart Rate</p>
+            <h2 id="heartRate">–</h2><span class="muted small">Lower than Average</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- right column: profile panel -->
+      <aside class="profile card">
+        <img id="avatar" alt="Patient photo" />
+        <h2 id="name">Jessica Taylor</h2>
+        <ul class="info">
+          <li id="dob"></li>
+          <li id="gender"></li>
+          <li id="phone"></li>
+          <li id="emergency"></li>
+          <li id="insurance"></li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
